@@ -1,0 +1,64 @@
+<div class="proveedores-shell">
+  <section class="encabezado">
+    <h2>Registro de Proveedores</h2>
+    <p>Alta rápida de proveedores usando Reactive Forms y datos en memoria.</p>
+  </section>
+
+  <form [formGroup]="proveedorForm" (ngSubmit)="guardarProveedor()" class="formulario-proveedor">
+    <label>
+      Empresa
+      <input type="text" formControlName="empresa" placeholder="Nombre de la empresa" />
+    </label>
+    <div class="error" *ngIf="empresa?.invalid && empresa?.touched">
+      <span *ngIf="empresa?.errors?.['required']">El nombre de la empresa es obligatorio.</span>
+      <span *ngIf="empresa?.errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+    </div>
+
+    <label>
+      Contacto
+      <input type="text" formControlName="contacto" placeholder="Nombre del contacto" />
+    </label>
+    <div class="error" *ngIf="contacto?.invalid && contacto?.touched">
+      <span *ngIf="contacto?.errors?.['required']">El contacto es obligatorio.</span>
+      <span *ngIf="contacto?.errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+    </div>
+
+    <label>
+      Teléfono
+      <input type="tel" formControlName="telefono" placeholder="Ej: 987654321" maxlength="9" />
+    </label>
+    <div class="error" *ngIf="telefono?.invalid && telefono?.touched">
+      <span *ngIf="telefono?.errors?.['required']">El teléfono es obligatorio.</span>
+      <span *ngIf="telefono?.errors?.['nueveDigitos']">El teléfono debe tener exactamente 9 dígitos.</span>
+    </div>
+
+    <label>
+      Correo
+      <input type="email" formControlName="correo" placeholder="proveedor@mail.com" />
+    </label>
+    <div class="error" *ngIf="correo?.invalid && correo?.touched">
+      <span *ngIf="correo?.errors?.['required']">El correo es obligatorio.</span>
+      <span *ngIf="correo?.errors?.['email']">Ingresa un correo válido.</span>
+    </div>
+
+    <button type="submit" [disabled]="proveedorForm.invalid">
+      {{ editando ? 'Actualizar proveedor' : 'Registrar proveedor' }}
+    </button>
+  </form>
+
+  <section class="lista-proveedores" *ngIf="proveedores.length > 0">
+    <h3>Proveedores registrados</h3>
+    <div class="proveedor-card" *ngFor="let proveedor of proveedores; let i = index">
+      <div class="detalles">
+        <strong>{{ proveedor.empresa }}</strong>
+        <p>{{ proveedor.contacto }}</p>
+        <p>{{ proveedor.telefono }}</p>
+        <p>{{ proveedor.correo }}</p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="editar" (click)="editarProveedor(i)">Editar</button>
+        <button type="button" class="eliminar" (click)="eliminarProveedor(i)">Eliminar</button>
+      </div>
+    </div>
+  </section>
+</div>
